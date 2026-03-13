@@ -1,0 +1,9 @@
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: ebs-sc
+provisioner: ebs.csi.aws.com
+# Yeh line ensure karegi ke volume usi AZ mein banay jahan aapka labeled node hai
+volumeBindingMode: WaitForFirstConsumer
+parameters:
+  type: gp3

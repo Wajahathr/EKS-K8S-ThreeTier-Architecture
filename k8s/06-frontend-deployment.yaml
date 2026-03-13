@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend
+  namespace: workshop
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: frontend
+  template:
+    metadata:
+      labels:
+        app: frontend
+    spec:
+      containers:
+      - name: frontend
+        # YAHAN APNI FRONTEND ECR IMAGE KI URI PASTE KAREIN 👇
+        image: 398299018792.dkr.ecr.ap-south-1.amazonaws.com/pro-eks1-f:latest
+        ports:
+        - containerPort: 3000
+        env:
+        # Frontend ko backend ka address dena hai
+        - name: REACT_APP_BACKEND_URL
+          value: "/api"        # K8s internal DNS for backend service

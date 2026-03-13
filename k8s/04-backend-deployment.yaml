@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend
+  namespace: workshop
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: backend
+  template:
+    metadata:
+      labels:
+        app: backend
+    spec:
+      containers:
+      - name: backend
+        # YAHAN APNI AWS ECR BACKEND IMAGE KI URI PASTE KAREIN 👇
+        image: 398299018792.dkr.ecr.ap-south-1.amazonaws.com/pro-eks1-b:latest
+        ports:
+        - containerPort: 8080
+        env:
+        # Backend ko batana hai ke database kahan hai aur uska password kya hai
+        - name: MONGO_CONN_STR
+          value: "mongodb://admin:password123@mongodb-0.mongodb-svc.workshop.svc.cluster.local:27017/todo?authSource=admin"
